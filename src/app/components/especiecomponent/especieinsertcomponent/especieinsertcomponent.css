@@ -1,45 +1,110 @@
+:host {
+  display: block;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  flex: 1 0 auto;
+  box-sizing: border-box;
+}
+
 .container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
-.card-container {
-  width: 100%;
-  max-width: 500px;
-  padding: 20px;
-}
-
-.card-header-custom {
-  justify-content: center;
+.encabezado {
+  padding-top: 24px;
+  padding-bottom: 30px;
   margin-bottom: 20px;
-  display: flex;
 }
 
-.card-title-custom {
-  color: #3f51b5;
+h2 {
+  text-align: left;
+  color: #0b3c5d;
+  font-size: 28px;
   font-weight: bold;
+  margin: 0 0 8px;
 }
 
-.full-width {
+.descripcion {
+  all: unset;
+  display: block;
+  color: #6b6b76;
+  font-size: 13px;
+}
+
+.formulario {
+  max-width: 1000px;
+  background: #ffffff;
+  border: 1px solid #e2e2e6;
+  border-radius: 12px;
+  padding: 35px 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  align-items: start;
+}
+
+mat-form-field {
   width: 100%;
-  margin-bottom: 10px;
 }
 
 .checkbox-container {
-  margin: 15px 0 25px 0;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
 }
 
-.submit-btn {
-  width: 100%;
-  padding: 8px;
-  font-size: 16px;
+.acciones {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.acciones button {
+  width: 200px;
+  height: 46px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+.btn-submit {
+  background-color: #d7263d;
+  color: #ffffff;
+  transition: background-color 0.3s ease;
+}
+
+.btn-submit:hover {
+  background-color: #1f7ab8;
+}
+
+.btn-cancelar {
+  border: 1px solid #c9c9d1;
+  color: #333333;
+  background: #ffffff;
 }
 
 .mensaje-exito {
-  margin-top: 15px;
+  margin-top: 16px;
   text-align: center;
   font-weight: bold;
-  color: green;
+  color: #2e7d32;
+}
+
+@media (max-width: 700px) {
+  .formulario {
+    padding: 24px 18px;
+  }
+
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

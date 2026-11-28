@@ -1,23 +1,25 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field'; // <-- Necesario para los errores individuales
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { Especieservice } from '../../../services/especieservice';
 import { EspecieDTO } from '../../../models/EspecieDTO';
-import {MatCardModule} from '@angular/material/card';
+import { MatCardModule } from '@angular/material/card';
+
 @Component({
   selector: 'app-especieinsertcomponent',
   imports: [
     MatInputModule,
     CommonModule,
-    MatFormFieldModule, 
+    MatFormFieldModule,
     MatCheckboxModule,
     MatButtonModule,
     ReactiveFormsModule,
-    MatCardModule
+    MatCardModule,
   ],
   templateUrl: './especieinsertcomponent.html',
   styleUrl: './especieinsertcomponent.css',
@@ -29,7 +31,8 @@ export class Especieinsertcomponent {
   constructor(
     private eS: Especieservice,
     private cdr: ChangeDetectorRef,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private router: Router
   ) {
     this.formulario = fb.group({
       nombreComun: ['', Validators.required],
@@ -41,7 +44,6 @@ export class Especieinsertcomponent {
 
   registrarEspecie() {
     if (this.formulario.invalid) {
-      // En lugar del mensaje global, marcamos todo como tocado para activar los mat-error individuales
       this.formulario.markAllAsTouched();
       return;
     }
@@ -58,18 +60,23 @@ export class Especieinsertcomponent {
       next: (respuesta) => {
         this.mensaje = '¡Se registró la especie correctamente!';
         this.cdr.detectChanges();
-        
-        // Limpiar el formulario
+
         this.formulario.reset({ enVeda: false, tallaMinima: 0 });
-        
-        // Borrar mensaje después de 3 seg
-        setTimeout(() => { this.mensaje = ''; this.cdr.detectChanges(); }, 3000);
+
+        setTimeout(() => {
+          this.mensaje = '';
+          this.cdr.detectChanges();
+        }, 3000);
       },
       error: (err) => {
         console.log('Ocurrió un error al insertar', err);
         this.mensaje = err.error?.message || 'No se registró, ocurrió un error!!';
         this.cdr.detectChanges();
-      }
+      },
     });
+  }
+
+  cancelar(): void {
+    this.router.navigate(['/especies/listar']);
   }
 }
