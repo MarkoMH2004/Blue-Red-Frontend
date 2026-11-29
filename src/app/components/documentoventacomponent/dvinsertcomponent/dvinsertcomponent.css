@@ -36,6 +36,10 @@ h3 {
   font-size: 13px;
 }
 
+.quitarboton{
+  color:#1f7ab8
+}
+
 form {
   display: flex;
   flex-direction: column;
@@ -62,6 +66,9 @@ mat-form-field {
   max-width: 100%;
 }
 
+.campo-tipo{
+  margin-left: 20px;
+}
 .pie {
   display: flex;
   justify-content: space-between;
