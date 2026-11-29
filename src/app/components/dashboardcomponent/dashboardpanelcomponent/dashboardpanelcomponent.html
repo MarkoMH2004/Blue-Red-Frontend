@@ -11,9 +11,12 @@
       <app-reportevedacomponent></app-reportevedacomponent>
     </div>
 
-    <div class="tarjeta">
+    @if ( esAdmin || esPescador) {
+      <div class="tarjeta">
       <app-reportelcxespeciecomponent></app-reportelcxespeciecomponent>
     </div>
+    }
+    
 
     @if (verCompras) {
       <app-reportecostocomprasespeciecomponent></app-reportecostocomprasespeciecomponent>

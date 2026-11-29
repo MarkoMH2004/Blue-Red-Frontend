@@ -114,7 +114,8 @@
         </mat-nav-list>
       </mat-expansion-panel>
 
-      <mat-expansion-panel class="mat-elevation-z0">
+      @if (esAdmin || esRestaurante) {
+        <mat-expansion-panel class="mat-elevation-z0">
         <mat-expansion-panel-header>
           <mat-panel-title>Documentos de venta</mat-panel-title>
         </mat-expansion-panel-header>
@@ -127,6 +128,8 @@
           >
         </mat-nav-list>
       </mat-expansion-panel>
+      }
+      
 
       @if (esAdmin || esRestaurante) {
         <mat-expansion-panel class="mat-elevation-z0">
@@ -153,8 +156,12 @@
           <a mat-list-item routerLink="/reportes/veda" routerLinkActive="active">
             Reporte de veda
           </a>
+
+          @if(esAdmin||esPescador){
+            <a mat-list-item routerLink="/reportes/lc-x-especie" routerLinkActive="active">Reporte lote de captura por especie </a>
+          }
           
-          <a mat-list-item routerLink="/reportes/lc-x-especie" routerLinkActive="active">Reporte lote de captura por especie </a>
+          
 
           @if (esAdmin || esRestaurante) {
             <a mat-list-item routerLink="/reportes/documentacion" routerLinkActive="active">

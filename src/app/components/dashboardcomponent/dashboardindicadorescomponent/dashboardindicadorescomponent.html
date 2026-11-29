@@ -25,7 +25,8 @@
     }
   </div>
 
-  <div class="indicador">
+  @if (esAdmin || esPescador) {
+    <div class="indicador">
     <span class="titulo">{{ esPescador ? 'Mis lotes' : 'Lotes de captura' }}</span>
     @if (errorLotes) {
       <span class="error">No se pudo cargar</span>
@@ -38,6 +39,8 @@
     }
   </div>
 
+  }
+  
   @if (esAdmin) {
     <div class="indicador">
       <span class="titulo">Usuarios registrados</span>
