@@ -1,5 +1,6 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { MatTableModule } from '@angular/material/table';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -27,7 +28,14 @@ export class Vconfirmareliminar {}
 
 @Component({
   selector: 'app-vlistcomponent',
-  imports: [MatTableModule, MatIconModule, MatButtonModule, MatDialogModule, RouterLink],
+  imports: [
+    MatTableModule,
+    MatPaginatorModule,
+    MatIconModule,
+    MatButtonModule,
+    MatDialogModule,
+    RouterLink,
+  ],
   templateUrl: './vlistcomponent.html',
   styleUrl: './vlistcomponent.css',
 })
@@ -42,7 +50,14 @@ export class Vlistcomponent implements OnInit {
   get esAdmin(): boolean {
     return this.lS.hasAnyRole(['ADMIN']);
   }
-  dataSource: ValidacionDTO[] = [];
+  dataSource = new MatTableDataSource<ValidacionDTO>([]);
+
+  @ViewChild(MatPaginator) set paginator(value: MatPaginator) {
+    if (value) {
+      this.dataSource.paginator = value;
+    }
+  }
+
   lotes: LoteCapturaDTO[] = [];
   especies: EspecieDTO[] = [];
   mensaje: string = '';
@@ -65,7 +80,7 @@ export class Vlistcomponent implements OnInit {
   obtenerValidaciones() {
     this.vS.getValidaciones().subscribe({
       next: (data) => {
-        this.dataSource = data;
+        this.dataSource.data = data;
         this.cdr.detectChanges();
       },
       error: (err) => {

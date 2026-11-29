@@ -171,3 +171,8 @@ table {
 .mat-column-CELIMINAR {
   width: 70px;
 }
+
+mat-paginator {
+  margin-top: 15px;
+  background: transparent !important;
+}

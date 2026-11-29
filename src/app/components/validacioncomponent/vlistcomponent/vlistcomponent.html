@@ -16,7 +16,7 @@
     }
     @if (mensaje) {
       <p class="mensaje-error">{{ mensaje }}</p>  
-    } @else if (dataSource.length > 0) {
+    } @else if (dataSource.data.length > 0) {
       <div class="tabla-responsive">
       <table mat-table [dataSource]="dataSource" class="mat-shadow-2">
         <ng-container matColumnDef="C1">
@@ -76,6 +76,13 @@
         <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
       </table>
       </div>
+
+      <mat-paginator
+        [pageSizeOptions]="[3, 5, 10]"
+        [pageSize]="3"
+        showFirstLastButtons
+        aria-label="Paginación de validaciones">
+      </mat-paginator>
     } @else {
       <p>Aún no hay validaciones registradas</p>
     }
