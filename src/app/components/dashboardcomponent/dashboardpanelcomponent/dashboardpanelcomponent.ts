@@ -24,4 +24,13 @@ export class Dashboardpanelcomponent {
   get verCompras(): boolean {
     return this.lS.hasAnyRole(['ADMIN', 'RESTAURANTE']);
   }
+
+
+  get esAdmin(): boolean {
+    return this.lS.hasAnyRole(['ADMIN']);
+  }
+
+  get esPescador(): boolean {
+    return this.lS.hasAnyRole(['PESCADOR']);
+  }
 }
