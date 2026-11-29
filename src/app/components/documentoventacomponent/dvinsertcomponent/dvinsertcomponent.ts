@@ -39,7 +39,10 @@ export class Dvinsertcomponent implements OnInit {
 
     this.formDocumentoVenta = this.fb.group({
       //Restaurante: se toma de la sesión; el admin lo escribe a mano
-      idUsuario: [this.esAdmin ? '' : this.lS.getIdUsuario(), Validators.required],
+      idUsuario: [
+        this.esAdmin ? '' : this.lS.getIdUsuario(),
+        [Validators.required, Validators.min(1)],
+      ],
       tipoDocumento: ['', Validators.required],
       detalles: this.fb.array([this.crearDetalle()]), //empieza con un detalle
     });
@@ -53,9 +56,9 @@ export class Dvinsertcomponent implements OnInit {
   //una fila del Bloque B
   crearDetalle() {
     return this.fb.group({
-      idLoteCaptura: ['', Validators.required],
-      pesoComprado: ['', Validators.required],
-      subtotal: ['', Validators.required],
+      idLoteCaptura: ['', [Validators.required, Validators.min(1)]],
+      pesoComprado: ['', [Validators.required, Validators.min(0.01)]],
+      subtotal: ['', [Validators.required, Validators.min(0.01)]],
     });
   }
 
@@ -80,7 +83,7 @@ export class Dvinsertcomponent implements OnInit {
   registrarDocumentoVenta(): void {
     if (this.formDocumentoVenta.invalid) {
       this.formDocumentoVenta.markAllAsTouched();
-      this.mensaje = 'Por favor, complete todos los campos requeridos.';
+      this.mensaje = 'Revise los campos: complete todos y use valores mayores a 0.';
       return;
     }
 

@@ -1,8 +1,9 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { MatTableModule } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -17,6 +18,7 @@ import { Documentoventaservice } from '../../../services/documentoventaservice';
     RouterLink,
     DecimalPipe,
     MatTableModule,
+    MatPaginatorModule,
     MatInputModule,
     MatButtonModule,
     MatIconModule,
@@ -26,8 +28,15 @@ import { Documentoventaservice } from '../../../services/documentoventaservice';
 })
 export class Dtlistcomponent implements OnInit {
   // listado (HU33)
-  displayedColumns: string[] = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6'];
-  dataSource: DetalleVentaDTO[] = [];
+  displayedColumns: string[] = ['C1', 'C2', 'C3', 'C4', 'C5', 'CELIMINAR', 'CEDITAR', 'CDETALLE'];
+  dataSource = new MatTableDataSource<DetalleVentaDTO>([]);
+
+  // el paginador aparece solo cuando la tabla tiene datos
+  @ViewChild(MatPaginator) set paginator(p: MatPaginator) {
+    if (p) {
+      this.dataSource.paginator = p;
+    }
+  }
   mensaje: string = '';
 
   // consulta por ID (HU38)
@@ -52,7 +61,7 @@ export class Dtlistcomponent implements OnInit {
   obtenerDetalles(): void {
     this.dtS.getDetalles().subscribe({
       next: (data) => {
-        this.dataSource = data;
+        this.dataSource.data = data;
         this.mensaje = '';
         this.cdr.detectChanges();
       },

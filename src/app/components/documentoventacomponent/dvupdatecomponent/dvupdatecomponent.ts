@@ -72,9 +72,9 @@ export class Dvupdatecomponent implements OnInit {
   crearDetalle(d?: DetalleVentaDTO) {
     return this.fb.group({
       idDetalleVenta: [d?.idDetalleVenta ?? 0], //0 = detalle nuevo
-      idLoteCaptura: [d?.idLoteCaptura ?? '', Validators.required],
-      pesoComprado: [d?.pesoComprado ?? '', Validators.required],
-      subtotal: [d?.subtotal ?? '', Validators.required],
+      idLoteCaptura: [d?.idLoteCaptura ?? '', [Validators.required, Validators.min(1)]],
+      pesoComprado: [d?.pesoComprado ?? '', [Validators.required, Validators.min(0.01)]],
+      subtotal: [d?.subtotal ?? '', [Validators.required, Validators.min(0.01)]],
     });
   }
 
@@ -127,7 +127,7 @@ export class Dvupdatecomponent implements OnInit {
   actualizarDocumentoVenta(): void {
     if (this.formDocumentoVenta.invalid) {
       this.formDocumentoVenta.markAllAsTouched();
-      this.mensaje = 'Por favor, complete todos los campos requeridos.';
+      this.mensaje = 'Revise los campos: complete todos y use valores mayores a 0.';
       return;
     }
 

@@ -1,33 +1,28 @@
 :host {
   display: block;
-  min-height: calc(100vh - 76px);
-  background: #ffffff;
+  min-height: 100vh;
+  background: #bdced8;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 .register-page {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
-  min-height: calc(100vh - 76px);
+  min-height: 100vh;
 }
 
 .register-visual {
-  background: #f2f4f7;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 5rem;
-  height: auto;
+  background: #bdced8;
 }
 
+/* la imagen llena la mitad izquierda y se queda fija al desplazar el formulario */
 .visual-image {
+  display: block;
   width: 100%;
-  height: calc(100vh - 140px);
-  max-height: 920px;
+  height: 100vh;
   object-fit: cover;
-  border-radius: 8px;
   position: sticky;
-  top: 2rem;
+  top: 0;
 }
 
 .register-panel {
@@ -66,8 +61,8 @@
 }
 
 .form-card {
-  background: #fafbfc;
-  border: 1px solid #e6ebf2;
+  background: transparent;
+  border: 1px solid #9fb6c4;
   border-radius: 10px;
   padding: 1rem 1.15rem 0.65rem;
   margin-bottom: 1rem;
@@ -79,7 +74,7 @@
   gap: 0.45rem;
   padding-bottom: 0.65rem;
   margin-bottom: 0.85rem;
-  border-bottom: 1px solid #e6ebf2;
+  border-bottom: 1px solid #9fb6c4;
 }
 
 .section-dot {
@@ -142,23 +137,36 @@
   border-radius: 8px;
 }
 
-.submit-btn {
+/* mismo estilo que el botón de iniciar sesión */
+.register-form .submit-btn {
   margin-top: 0.35rem;
   height: 46px;
+  flex-shrink: 0;
   width: 100%;
-  border-radius: 6px;
-  font-weight: 700;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
   letter-spacing: 0.05em;
-  background-color: #0b3c5d;
+  background-color: #d7263d;
   color: #ffffff;
+  transition: background-color 0.3s ease;
 }
 
-.submit-btn:hover:not(:disabled) {
-  background-color: #082d46;
+.register-form .submit-btn:hover:not(:disabled) {
+  background-color: #1f7ab8;
 }
 
-.submit-btn:disabled {
+.register-form .submit-btn:disabled {
   opacity: 0.55;
+}
+
+/* quita el recuadro de color que pone el navegador al autocompletar */
+.register-form input:-webkit-autofill,
+.register-form input:-webkit-autofill:hover,
+.register-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #0f1b2a;
+  caret-color: #0f1b2a;
+  transition: background-color 9999s ease-out 0s;
 }
 
 .login-footer {
@@ -195,4 +203,70 @@
   .two-cols {
     grid-template-columns: 1fr;
   }
+}
+
+/* ===== versión compacta: del logo al botón debe verse sin desplazar ===== */
+.register-panel {
+  align-items: center;
+  padding: 0.75rem 2rem;
+}
+
+.register-form {
+  max-width: 500px;
+  --mat-form-field-container-height: 40px;
+  --mat-form-field-container-vertical-padding: 8px;
+  --mat-form-field-container-text-size: 14px;
+  --mat-select-trigger-text-size: 14px;
+}
+
+.register-form .brand-logo {
+  width: 140px;
+  margin-bottom: 0.4rem;
+}
+
+.register-form .register-title {
+  font-size: 1.4rem;
+}
+
+.register-form .register-subtitle {
+  margin: 0.15rem 0 0.6rem;
+  font-size: 0.82rem;
+}
+
+.register-form .form-card {
+  padding: 0.5rem 0.9rem 0;
+  margin-bottom: 0.5rem;
+}
+
+.register-form .section-header {
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
+}
+
+.register-form .field-label {
+  margin-bottom: 0.15rem;
+  font-size: 0.76rem;
+}
+
+.register-form .submit-btn {
+  margin-top: 0.1rem;
+  height: 40px;
+}
+
+.register-form .login-footer {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+}
+
+/* pantallas bajas (laptops o zoom del navegador): se reduce todo en proporción */
+@media (max-height: 940px) and (min-width: 961px) {
+  .register-form { zoom: 0.9; }
+}
+
+@media (max-height: 850px) and (min-width: 961px) {
+  .register-form { zoom: 0.8; }
+}
+
+@media (max-height: 760px) and (min-width: 961px) {
+  .register-form { zoom: 0.72; }
 }

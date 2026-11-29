@@ -11,6 +11,23 @@
   margin-bottom: 18px;
 }
 
+.cp-acciones .cp-btn-volver {
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid #c9c9d1;
+  border-radius: 20px;
+}
+
+.cp-acciones .cp-btn-principal {
+  background-color: #1f7ab8;
+  color: #ffffff;
+  border-radius: 20px;
+}
+
+.cp-acciones .cp-btn-principal:hover {
+  background-color: #d7263d;
+}
+
 .cp-error {
   color: #b3261e;
   font-weight: 500;

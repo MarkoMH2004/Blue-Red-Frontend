@@ -44,19 +44,19 @@
               <mat-form-field appearance="outline">
                 <mat-label>ID del lote de captura</mat-label>
                 <input matInput type="number" formControlName="idLoteCaptura" />
-                <mat-error>Ingrese el ID del lote</mat-error>
+                <mat-error>Ingrese un ID de lote válido</mat-error>
               </mat-form-field>
 
               <mat-form-field appearance="outline">
                 <mat-label>Peso comprado</mat-label>
                 <input matInput type="number" formControlName="pesoComprado" />
-                <mat-error>Ingrese el peso comprado</mat-error>
+                <mat-error>Ingrese un peso mayor a 0</mat-error>
               </mat-form-field>
 
               <mat-form-field appearance="outline">
                 <mat-label>Subtotal (S/)</mat-label>
                 <input matInput type="number" formControlName="subtotal" />
-                <mat-error>Ingrese el subtotal</mat-error>
+                <mat-error>Ingrese un subtotal mayor a 0</mat-error>
               </mat-form-field>
 
               <button
@@ -77,8 +77,8 @@
       <div class="pie">
         <p class="monto-total">Monto total: S/ {{ montoTotal }}</p>
         <div class="botones">
-          <button mat-button type="button" routerLink="/documentos-venta/listar">Cancelar</button>
-          <button mat-flat-button type="submit" [disabled]="cargando">Guardar cambios</button>
+          <button matButton type="button" class="btn-cancelar" routerLink="/documentos-venta/listar">Cancelar</button>
+          <button matButton type="submit" [disabled]="cargando">Guardar cambios</button>
         </div>
       </div>
     </form>

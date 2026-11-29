@@ -1,16 +1,17 @@
 <div class="cp-container">
   <div class="cp-acciones no-imprimir">
-    <button mat-raised-button type="button" routerLink="/documentos-venta/listar">
+    <button matButton type="button" class="cp-btn-volver" routerLink="/documentos-venta/listar">
       <mat-icon>arrow_back</mat-icon> Volver al listado
     </button>
     <button
-      mat-raised-button
+      matButton
+      class="cp-btn-principal"
       type="button"
       [routerLink]="['/documentos-venta/editar', idDocumento]"
     >
       <mat-icon>edit</mat-icon> Editar
     </button>
-    <button mat-raised-button color="primary" type="button" (click)="imprimir()">
+    <button matButton type="button" class="cp-btn-principal" (click)="imprimir()">
       <mat-icon>picture_as_pdf</mat-icon> Imprimir / Guardar PDF
     </button>
   </div>
