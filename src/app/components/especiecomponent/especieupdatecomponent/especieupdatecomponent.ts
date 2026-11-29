@@ -101,4 +101,8 @@ export class Especieupdatecomponent implements OnInit {
       }
     });
   }
+
+  cancelar(): void {
+    this.router.navigate(['/especies/listar']);
+  }
 }
