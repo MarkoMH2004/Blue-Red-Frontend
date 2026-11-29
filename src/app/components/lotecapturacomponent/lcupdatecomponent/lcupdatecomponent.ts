@@ -97,7 +97,8 @@ export class Lcupdatecomponent implements OnInit, AfterViewInit {
   async ngAfterViewInit() {
     if(!isPlatformBrowser(this.platformId)) return; //retorna si no se ejecuta en un navegador
 
-    const L = await import('leaflet'); //carga la libreria y 'await' espera a que termine de cargar
+    const leaflet: any = await import('leaflet'); //carga la libreria y 'await' espera a que termine de cargar
+    const L=leaflet.default ?? leaflet //si encuentra carga la liberia en L si no, no
 
     //define como se verá el marcador
     const icono = L.icon({

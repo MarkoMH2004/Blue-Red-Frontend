@@ -21,7 +21,7 @@
         </mat-form-field>
       }
 
-      <mat-form-field appearance="outline">
+      <mat-form-field appearance="outline" class="campo-tipo">
         <mat-label>Tipo de documento</mat-label>
         <mat-select formControlName="tipoDocumento">
           <mat-option value="Factura">Factura</mat-option>
@@ -58,7 +58,7 @@
 
             <button
               mat-icon-button
-              type="button"
+              type="button" class="quitarboton"
               aria-label="Quitar detalle"
               (click)="quitarDetalle($index)"
             >
