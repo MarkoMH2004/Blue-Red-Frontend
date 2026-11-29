@@ -127,6 +127,50 @@ td[mat-cell] {
   color: #92400e;
   text-align: center;
 }
-td button + button {
-  margin-left: 8px;
+
+.btn-nuevo {
+  background-color: #d7263d;
+  color: #ffffff;
+  border-radius: 8px;
+  height: 42px;
+  padding: 0 20px;
+  white-space: nowrap;
+  border: none;
+  font-weight: bold;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.btn-nuevo:hover {
+  background-color: #1f7ab8;
+}
+
+.btn-consultar {
+  background-color: #1f7ab8;
+  color: #ffffff;
+  border-radius: 20px;
+}
+
+.btn-consultar:hover {
+  background-color: #d7263d;
+}
+
+.btn-eliminar,
+.btn-editar,
+.btn-detalle {
+  color: #1f7ab8;
+  cursor: pointer;
+}
+
+.btn-eliminar:hover,
+.btn-editar:hover,
+.btn-detalle:hover {
+  color: #d7263d;
+}
+
+@media (max-width: 700px) {
+  ::ng-deep .mat-mdc-paginator-container {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 }

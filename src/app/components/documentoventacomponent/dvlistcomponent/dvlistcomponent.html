@@ -6,8 +6,8 @@
         Consulta un documento por su ID o revisa el listado de documentos registrados.
       </p>
     </div>
-    <button mat-raised-button color="primary" type="button" routerLink="/documentos-venta/insertar">
-      <mat-icon>add</mat-icon> Registrar documento
+    <button matButton type="button" class="btn-nuevo" routerLink="/documentos-venta/insertar">
+      + Registrar documento
     </button>
   </div>
 
@@ -25,7 +25,7 @@
         />
       </mat-form-field>
 
-      <button mat-raised-button color="primary" type="button" (click)="consultarPorId()">
+      <button matButton type="button" class="btn-consultar" (click)="consultarPorId()">
         <mat-icon>search</mat-icon> Consultar
       </button>
     </div>
@@ -85,7 +85,7 @@
     }
     @if (mensaje) {
       <p class="mensaje-error">{{ mensaje }}</p>
-    } @else if (dataSource.length > 0) {
+    } @else if (dataSource.data.length > 0) {
       <table mat-table [dataSource]="dataSource" class="mat-shadow-2">
         <ng-container matColumnDef="C1">
           <th mat-header-cell *matHeaderCellDef>ID del documento</th>
@@ -112,25 +112,47 @@
           <td mat-cell *matCellDef="let element">S/ {{ element.montoTotal | number: '1.2-2' }}</td>
         </ng-container>
 
-        <ng-container matColumnDef="C6">
-          <th mat-header-cell *matHeaderCellDef>Acción</th>
+        <ng-container matColumnDef="CELIMINAR">
+          <th mat-header-cell *matHeaderCellDef>Eliminar</th>
           <td mat-cell *matCellDef="let element">
             <button
-              mat-stroked-button
+              matButton
               type="button"
-              [routerLink]="['/documentos-venta/detalle', element.idDocumentoVenta]"
+              class="btn-eliminar"
+              aria-label="Eliminar"
+              (click)="eliminarDocumento(element)"
             >
-              Ver documento
+              <mat-icon>delete</mat-icon>
             </button>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="CEDITAR">
+          <th mat-header-cell *matHeaderCellDef>Editar</th>
+          <td mat-cell *matCellDef="let element">
             <button
-              mat-stroked-button
+              matButton
               type="button"
+              class="btn-editar"
+              aria-label="Editar"
               [routerLink]="['/documentos-venta/editar', element.idDocumentoVenta]"
             >
-              Editar
+              <mat-icon>edit</mat-icon>
             </button>
-            <button mat-stroked-button type="button" (click)="eliminarDocumento(element)">
-              Eliminar
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="CDETALLE">
+          <th mat-header-cell *matHeaderCellDef>Detalle</th>
+          <td mat-cell *matCellDef="let element">
+            <button
+              matButton
+              type="button"
+              class="btn-detalle"
+              aria-label="Detalle"
+              [routerLink]="['/documentos-venta/detalle', element.idDocumentoVenta]"
+            >
+              <mat-icon>info</mat-icon>
             </button>
           </td>
         </ng-container>
@@ -138,6 +160,10 @@
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
         <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
       </table>
+
+      <!-- PAGINADOR -->
+      <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page">
+      </mat-paginator>
     } @else {
       <p>Aún no hay documentos de venta registrados</p>
     }
