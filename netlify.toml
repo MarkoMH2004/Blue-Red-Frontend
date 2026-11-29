@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist/front-bluered/browser"
+
+[build.environment]
+  NODE_VERSION = "24.21.0"
+
+# evita el error 404 al recargar una ruta de Angular
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
