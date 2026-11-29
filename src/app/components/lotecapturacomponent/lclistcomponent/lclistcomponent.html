@@ -16,8 +16,8 @@
   <div class="bloqueA">
     <h3>Filtros de búsqueda</h3>
 
-    <form [formGroup]="form" class="filter-form" [class.con-pescador]="esAdmin">  <!-- elegir la segunda clase solo si es Admin -->
-      <!-- ID de Especie con validación -->
+    <form [formGroup]="form" class="filter-form" [class.con-pescador]="esAdmin || esRestaurante">  <!-- elegir la segunda clase solo si es Admin -->
+      
       <mat-form-field appearance="outline" class="filter-field">
         <mat-label>ID del lote de captura</mat-label>
         <input matInput type="number" formControlName="idLoteCaptura" placeholder="Ingresar ID" />
@@ -27,7 +27,7 @@
       </mat-form-field>
 
       <!-- Pescador -->
-      @if (esAdmin) {
+      @if (esAdmin || esRestaurante) {
         <mat-form-field appearance="outline" class="filter-field">
           <mat-label>ID del pescador</mat-label>
           <input matInput type="number" formControlName="idPescador" placeholder="Ingresar ID" />
@@ -67,7 +67,7 @@
   </div>
 
   <div class="bloqueB">
-    @if(esAdmin){
+    @if(esAdmin || esRestaurante){
       <h3>Lista general de capturas</h3>
     }@else {
       <h3>Historial de capturas</h3>

@@ -110,4 +110,9 @@ export class Lcdetallecomponent implements OnInit {
   get esPescador(): boolean {
     return this.auth.hasAnyRole(['PESCADOR']);
   }
+
+   get esRestaurante(): boolean {
+    return this.auth.hasAnyRole(['RESTAURANTE']);
+  }
+
 }
