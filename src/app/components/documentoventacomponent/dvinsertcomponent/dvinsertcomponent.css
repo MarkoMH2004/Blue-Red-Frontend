@@ -87,3 +87,27 @@ mat-form-field {
   font-weight: bold;
   color: #0b3c5d;
 }
+
+.botones button {
+  width: 200px;
+  height: 46px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+.botones button[type='submit'] {
+  background-color: #d7263d;
+  color: #ffffff;
+  transition: background-color 0.3s ease;
+}
+
+.botones button[type='submit']:hover {
+  background-color: #1f7ab8;
+}
+
+.btn-cancelar {
+  border: 1px solid #c9c9d1;
+  color: #333333;
+  background: #ffffff;
+}

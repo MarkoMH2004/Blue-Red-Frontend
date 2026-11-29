@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { forkJoin, Observable, of, switchMap } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { DocumentoVentaDTO } from '../models/DocumentoVentaDTO';
+import { DetalleVentaDTO } from '../models/DetalleVentaDTO';
 import { CostoCompraEspecieDTO } from '../models/CostoCompraEspecieDTO';
 import { Loginservice } from './loginservice';
 import { Detalleventaservice } from './detalleventaservice';
@@ -92,10 +93,23 @@ export class Documentoventaservice {
       detalles: this.dtS.getDetallesPorDocumento(idDocumento),
     }).pipe(
       switchMap(({ doc, detalles }) => {
-        // el backend exige al menos un detalle en el PUT del documento
-        if (detalles.length === 0) return of(null);
+        // sin detalles, el monto queda en 0
         const montoTotal = detalles.reduce((s, d) => s + (+d.subtotal || 0), 0);
-        return this.update({ ...doc, montoTotal, detalles });
+
+        // el backend exige una lista no vacía en el PUT del documento, pero no la guarda:
+        // si ya no quedan detalles, se envía uno de relleno solo para cumplir ese requisito
+        const relleno: DetalleVentaDTO = {
+          idDetalleVenta: 0,
+          idDocumentoVenta: idDocumento,
+          idLoteCaptura: 0,
+          pesoComprado: 0,
+          subtotal: 0,
+        };
+        return this.update({
+          ...doc,
+          montoTotal,
+          detalles: detalles.length > 0 ? detalles : [relleno],
+        });
       }),
     );
   }
