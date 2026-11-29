@@ -92,7 +92,10 @@ export class Usuariolistcomponent implements OnInit {
     this.form = this.fb.group({
       idUsuario: [null, [Validators.min(1)]],
     });
-    this.obtenerUsuarios();
+
+    if (this.esAdmin) {
+      this.obtenerUsuarios();
+    }
   }
 
   obtenerRolNombre(idRol: number): string {
@@ -100,6 +103,8 @@ export class Usuariolistcomponent implements OnInit {
   }
 
   obtenerUsuarios(): void {
+    if (!this.esAdmin) return;
+
     this.uS.getUsuarios().subscribe({
       next: (data: UsuarioDTO[]) => {
         this.dataSource.data = data;
@@ -114,6 +119,8 @@ export class Usuariolistcomponent implements OnInit {
   }
 
   consultar(): void {
+    if (!this.esAdmin) return;
+
     this.mensaje = '';
     this.usuarioPendienteEliminar = null;
     this.confirmandoEliminarMiCuenta = false;
@@ -143,6 +150,8 @@ export class Usuariolistcomponent implements OnInit {
   }
 
   limpiar(): void {
+    if (!this.esAdmin) return;
+
     this.form.reset();
     this.mensaje = '';
     this.usuarioPendienteEliminar = null;
