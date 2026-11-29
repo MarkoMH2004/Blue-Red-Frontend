@@ -88,7 +88,7 @@ export class Reportelcxespeciecomponent implements OnInit {
         }
 
         const paletaColores = [
-          '#0B3C5D',
+          '#D7263D',
           '#1F7AB8',
           '#1E7F54',
           '#F2A900',
