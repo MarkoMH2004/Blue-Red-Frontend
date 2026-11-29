@@ -60,10 +60,27 @@ p {
   margin-top: 20px;
 }
 
+
 .boton-principal {
-  background: #d7263d !important;
-  color: white !important;
+  background-color: #d7263d !important;
+  color: #ffffff !important;
+  border-radius: 20px !important;
+  padding: 0 24px !important;
+  font-weight: 600;
 }
+
+.boton-principal:hover {
+  background-color: #1f7ab8 !important;
+}
+
+.acciones a[mat-stroked-button] {
+  background-color: #ffffff;
+  color: #333333;
+  border: 1px solid #c9c9d1;
+  border-radius: 20px !important;
+  padding: 0 24px;
+}
+
 
 .mensaje {
   color: #b3261e;

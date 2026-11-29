@@ -12,7 +12,8 @@
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="campo">
-        <mat-label>Validación asociada *</mat-label>
+        <mat-label>Validación asociada</mat-label>
+
         <mat-select formControlName="idValidacion">
           <mat-option
             *ngFor="let v of validaciones"
@@ -21,30 +22,35 @@
             Validación {{ v.idValidacion }} — {{ v.resultado }}
           </mat-option>
         </mat-select>
+
         <mat-error *ngIf="formulario.get('idValidacion')?.hasError('required')">
           Selecciona una validación existente.
         </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="campo">
-        <mat-label>Código del certificado *</mat-label>
+        <mat-label>Código del certificado</mat-label>
+
         <input
           matInput
           formControlName="codigoCertificado"
           maxlength="45"
         />
+
         <mat-error *ngIf="formulario.get('codigoCertificado')?.invalid">
           El código es obligatorio (máximo 45 caracteres).
         </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="campo">
-        <mat-label>Fecha de emisión *</mat-label>
+        <mat-label>Fecha de emisión</mat-label>
+
         <input
           matInput
           type="date"
           formControlName="fechaEmision"
         />
+
         <mat-error *ngIf="formulario.get('fechaEmision')?.hasError('required')">
           Selecciona una fecha.
         </mat-error>
@@ -52,6 +58,7 @@
 
       <mat-form-field appearance="outline" class="campo">
         <mat-label>Estado del certificado</mat-label>
+
         <input
           matInput
           formControlName="estadoCertificado"
