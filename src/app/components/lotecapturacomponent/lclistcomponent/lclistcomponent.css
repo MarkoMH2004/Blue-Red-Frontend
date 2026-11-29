@@ -237,20 +237,6 @@ td[mat-cell] {
 
 
 
-
-/* Efecto al pasar el cursor */
-
-/*tr[mat-row]:hover {
-
- background-color: #ffc4cc;
-
- transition: background-color 0.2s ease;
-
-
-}*/
-
-
-
 /* Mensajes: cargando, lista vacía o error */
 
 p {
@@ -281,35 +267,11 @@ p {
 
 /* Adaptación a celulares */
 
-@media (max-width: 600px) {
-
- :host {
-
-  margin: 15px;
-  padding: 20px;
-
- }
-
-
-
- h2 {
-
-  font-size: 23px;
-
- }
-
-
-
- th[mat-header-cell],
-
- td[mat-cell] {
-
-  padding: 10px 6px;
-
-  font-size: 10px;
-
- }
- 
+@media (max-width: 700px) {
+  ::ng-deep .mat-mdc-paginator-container {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 }
 
 .btn-eliminar,

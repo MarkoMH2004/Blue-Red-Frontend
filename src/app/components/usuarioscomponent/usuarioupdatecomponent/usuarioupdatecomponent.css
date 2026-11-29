@@ -18,11 +18,15 @@
 }
 
 h2 {
-  text-align: left;
-  color: #0b3c5d;
-  font-size: 28px;
-  font-weight: bold;
-  margin: 0 0 8px;
+   text-align: left;
+
+ color: #0b3c5d;
+
+ font-size: 28px;
+
+ font-weight: bold;
+
+ margin: -12px 0 25px;
 }
 
 .descripcion {
