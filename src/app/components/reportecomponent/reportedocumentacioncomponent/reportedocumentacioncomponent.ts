@@ -5,11 +5,12 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Usuarioservice } from '../../../services/usuarioservice';
 import { DocumentacionPescadorDTO } from '../../../models/DocumentacionPescadorDTO';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-reportedocumentacioncomponent',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, MatIcon],
   templateUrl: './reportedocumentacioncomponent.html',
   styleUrl: './reportedocumentacioncomponent.css'
 })

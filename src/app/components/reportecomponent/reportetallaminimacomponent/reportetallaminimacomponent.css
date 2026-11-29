@@ -86,14 +86,21 @@
 
 .btn-limpiar {
   background: #ffffff;
-  color: #0b3a59;
-  border: 1px solid #b8c3ce;
+  color: #333333;
+  border: 1px solid #c9c9d1;
+  border-radius: 20px !important;
+  padding: 0px 30px !important;
 }
 
 .btn-consultar {
-  background: #0b3a59;
-  color: white;
+  background-color: #1f7ab8;
+  color: #ffffff;
+  border-radius: 20px !important;
   border: none;
+}
+
+.btn-consultar:hover{
+  background-color: #d7263d !important;
 }
 
 .btn-consultar:disabled {
