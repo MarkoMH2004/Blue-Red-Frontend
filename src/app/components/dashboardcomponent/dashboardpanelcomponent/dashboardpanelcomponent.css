@@ -4,9 +4,27 @@
   padding: 20px 30px;
 }
 
-.contenedor-dashboard h1 {
-  font-size: 24px;
-  margin: 0 0 14px;
+
+h2 {
+
+ text-align: left;
+
+ color: #0b3c5d;
+
+ font-size: 28px;
+
+ font-weight: bold;
+
+ margin: 20px 0 25px;
+
+}
+
+.descripcion {
+  all: unset;
+  display: block;
+  color: #6b6b76;
+  font-size: 13px;
+  margin-bottom: 50px;
 }
 
 .tablero {

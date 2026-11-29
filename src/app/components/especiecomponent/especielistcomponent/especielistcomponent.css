@@ -29,10 +29,14 @@
 
 h2 {
   text-align: left;
-  color: #0b3c5d;
-  font-size: 28px;
-  font-weight: bold;
-  margin: 0 0 8px;
+
+ color: #0b3c5d;
+
+ font-size: 28px;
+
+ font-weight: bold;
+
+ margin: -12px 0 25px;
 }
 
 h3 {
@@ -79,24 +83,37 @@ h3 {
   flex-wrap: wrap;
 }
 
-.btn-accion-principal {
+.btn-accion-especie {
   background-color: #d7263d !important;
   color: #ffffff !important;
   font-weight: bold;
-  border-radius: 8px !important;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-accion-especie:hover {
+  background-color: #1f7ab8 !important;
+}
+
+
+.btn-accion-principal {
+  background-color: #1f7ab8 !important;
+  color: #ffffff !important;
+  font-weight: 900px;
+  border-radius: 20px !important;
   transition: background-color 0.3s ease;
 }
 
 .btn-accion-principal:hover {
-  background-color: #1f7ab8 !important;
+  background-color: #d7263d !important;
 }
 
 .btn-cancelar {
-  border: 1px solid #c9c9d1 !important;
-  color: #333333 !important;
-  background: #ffffff !important;
-  font-weight: bold;
-  border-radius: 8px !important;
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid #c9c9d1;
+  border-radius: 20px;
+  padding: 0 30px;
 }
 
 .confirm-box {

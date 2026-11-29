@@ -37,7 +37,7 @@ h2 {
 
  font-weight: bold;
 
- margin: 10px 0 25px;
+ margin: -10px 0 25px;
 
 }
 .descripcion {
@@ -46,6 +46,18 @@ h2 {
   color: #6b6b76;
   font-size: 13px;
 }
+
+.boton-añadir-vali{
+   background-color: #d7263d !important;
+  color: #ffffff !important;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+.boton-añadir-vali:hover {
+  background-color: #1f7ab8 !important;
+}
+
 .bloque {
   background: #ffffff;
   border: 1px solid #e2e2e6;

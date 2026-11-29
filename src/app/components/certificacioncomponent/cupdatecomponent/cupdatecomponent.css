@@ -15,6 +15,29 @@ p {
   color: #41556b;
 }
 
+.titulo {
+
+ text-align: left;
+
+ color: #0b3c5d;
+
+ font-size: 28px;
+
+ font-weight: bold;
+
+ margin: 30px 0 25px;
+
+}
+
+.descripcion {
+  all: unset;
+  display: block;
+  color: #6b6b76;
+  font-size: 13px;
+  margin-bottom: 50px;
+}
+
+
 .tarjeta {
   background: white;
   border-radius: 10px;

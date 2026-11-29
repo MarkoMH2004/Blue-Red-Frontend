@@ -36,7 +36,7 @@ h2 {
 
  font-weight: bold;
 
- margin: 10px 0 25px;
+ margin: -10px 0 25px;
 
 }
 .descripcion {
@@ -110,6 +110,19 @@ td[mat-cell] {
   color: #d32f2f;
   text-align: center;
   font-weight: bold;
+}
+
+button {
+  background-color: #1f7ab8 !important;
+  color: #ffffff !important;
+  font-weight: 900px;
+  border-radius: 20px !important;
+  transition: background-color 0.3s ease;
+  margin-left: 30px;
+}
+
+button:hover {
+  background-color: #d7263d !important;
 }
 
 /* Campo y botón de búsqueda */
