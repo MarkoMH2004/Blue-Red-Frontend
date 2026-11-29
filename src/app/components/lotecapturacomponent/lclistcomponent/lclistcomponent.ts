@@ -66,7 +66,7 @@ export class Lclistcomponent implements OnInit {
     private dialog: MatDialog,
     private router: Router,
     private snackBar: MatSnackBar, //servicio
-    private auth :Loginservice
+    private auth: Loginservice,
   ) {}
 
   ngOnInit(): void {
@@ -78,9 +78,15 @@ export class Lclistcomponent implements OnInit {
       idEspecie: [''],
     });
 
-    //EN CASO SI SE REGISTRA ADMIN APARECE UNA NUEVA COLUMNA
-    if(this.esAdmin){
-      this.displayedColumns.splice(1,0,'CUSUARIO') //justo despues de CID
+    //Admin y restaurante ven la columna del pescador
+    if (this.verPescador) {
+      this.displayedColumns.splice(1, 0, 'CUSUARIO');
+    }
+
+    if (this.esRestaurante) {
+      this.displayedColumns = this.displayedColumns.filter(
+        (c) => c !== 'CELIMINAR' && c !== 'CEDITAR' && c!=='CESTADO' 
+      );
     }
 
     //LOGICA DEL FILTRADO
@@ -97,8 +103,6 @@ export class Lclistcomponent implements OnInit {
 
     this.obtenerLotesCaptura();
     this.obtenerEspecies();
-
-    
   }
 
   //BOTON CONSULTAR EN EL HISTORIAL
@@ -151,12 +155,23 @@ export class Lclistcomponent implements OnInit {
   obtenerLotesCaptura() {
     this.lcS.getLoteCaptura().subscribe({
       next: (data) => {
-
         const idUsuario = this.auth.getIdUsuario();
 
-        const lotes =this.esAdmin 
-        ? data //si es admin muestra todos
-        : data.filter((lote)=> lote.idUsuario === idUsuario) //si no, muestra solo lo que le corresponda
+        let lotes: LoteCapturaDTO[];
+
+
+        if (this.esAdmin) {
+        // admin: todos los lotes
+        lotes = data;
+      } else if (this.esRestaurante) {
+        // restaurante: solo lotes aceptados
+        lotes = data.filter((lote) =>
+          (lote.estado ?? '').toLowerCase().startsWith('aceptado')
+        );
+      } else {
+        // pescador: solo sus propios lotes
+        lotes = data.filter((lote) => lote.idUsuario === idUsuario);
+      }
 
         this.dataSource.data = lotes;
         this.cdr.detectChanges();
@@ -168,7 +183,7 @@ export class Lclistcomponent implements OnInit {
     });
   }
 
-  claseEstado(estado: string): string { 
+  claseEstado(estado: string): string {
     const e = estado?.toLowerCase() ?? '';
     if (e.startsWith('pendiente')) return 'estado pendiente';
     if (e.startsWith('aceptado')) return 'estado aceptado';
@@ -187,7 +202,7 @@ export class Lclistcomponent implements OnInit {
         this.lcS.deleteLoteCaptura(id).subscribe({
           next: () => {
             this.obtenerLotesCaptura();
-            
+
             this.snackBar.open('Eliminado con éxito', '✖', {
               duration: 5000, //5 segundos luego puf desaparece
               horizontalPosition: 'center',
@@ -229,5 +244,13 @@ export class Lclistcomponent implements OnInit {
 
   get esAdmin(): boolean {
     return this.auth.hasAnyRole(['ADMIN']);
+  }
+
+  get esRestaurante(): boolean {
+    return this.auth.hasAnyRole(['RESTAURANTE']);
+  }
+
+  get verPescador(): boolean {
+    return this.esAdmin || this.esRestaurante;
   }
 }

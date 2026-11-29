@@ -52,13 +52,13 @@
         </mat-nav-list>
       </mat-expansion-panel>
 
-      @if(esAdmin || esPescador){
+      @if(esAdmin || esPescador || esRestaurante){
         <mat-expansion-panel class="mat-elevation-z0">
         <mat-expansion-panel-header>
           <mat-panel-title>Lote de captura</mat-panel-title>
         </mat-expansion-panel-header>
         <mat-nav-list>
-          @if (esAdmin) {
+          @if (esAdmin || esRestaurante) {
             <a mat-list-item routerLink="/lotes-captura/listar" routerLinkActive="active"
               >Lista de lotes</a
             >
