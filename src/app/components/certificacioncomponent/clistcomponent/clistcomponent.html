@@ -70,7 +70,8 @@
       {{ mensaje }}
     </p>
 
-    <div class="tabla-contenedor" *ngIf="dataSource.length > 0">
+    <div class="tabla-contenedor" *ngIf="dataSource.data.length > 0">
+
       <table mat-table [dataSource]="dataSource" class="tabla">
 
         <ng-container matColumnDef="idCertificacion">
@@ -98,42 +99,64 @@
           <td mat-cell *matCellDef="let c">{{ c.estadoCertificado || 'Sin estado' }}</td>
         </ng-container>
 
+        
         <ng-container matColumnDef="acciones">
           <th mat-header-cell *matHeaderCellDef>ACCIONES</th>
 
           <td mat-cell *matCellDef="let c" class="acciones">
-            <button mat-button (click)="verDetalle(c)">
-              Ver
+            <button
+              mat-icon-button
+              type="button"
+              class="btn-icono"
+              (click)="verDetalle(c)"
+              aria-label="Ver certificación"
+              title="Ver certificación"
+            >
+              <mat-icon>visibility</mat-icon>
             </button>
 
-            
             <a
               *ngIf="esAdministrador()"
-              mat-button
+              mat-icon-button
+              class="btn-icono"
               [routerLink]="['/certificaciones/editar', c.idCertificacion]"
+              aria-label="Editar certificación"
+              title="Editar certificación"
             >
-              Editar
+              <mat-icon>edit</mat-icon>
             </a>
 
-
             <button
-              mat-button
-              class="texto-rojo"
+              mat-icon-button
+              type="button"
+              class="btn-icono btn-icono-eliminar"
               (click)="eliminar(c)"
+              aria-label="Eliminar certificación"
+              title="Eliminar certificación"
             >
-              Eliminar
+              <mat-icon>delete</mat-icon>
             </button>
           </td>
         </ng-container>
 
+
         <tr mat-header-row *matHeaderRowDef="columnas"></tr>
         <tr mat-row *matRowDef="let row; columns: columnas"></tr>
 
+      
       </table>
+
+      <mat-paginator
+        [pageSizeOptions]="[3, 5, 10]"
+        [pageSize]="3"
+        showFirstLastButtons
+        aria-label="Paginación de certificaciones">
+      </mat-paginator>
     </div>
 
+
     <p
-      *ngIf="!cargando && dataSource.length === 0 && !mensaje"
+      *ngIf="!cargando && dataSource.data.length === 0 && !mensaje"
       class="sin-registros"
     >
       No hay certificaciones registradas.

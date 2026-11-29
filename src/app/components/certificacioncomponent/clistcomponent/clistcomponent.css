@@ -138,20 +138,48 @@ p {
   width: 100%;
 }
 
+
 .tabla th {
+  background-color: #1f7ab8;
+  color: #ffffff;
+  font-size: 13px;
   font-weight: 700;
-  color: #0b3c5d;
-  background: #f2f7fa;
 }
+
 
 .tabla td, .tabla th {
   padding: 10px 12px;
   white-space: nowrap;
 }
 
+
 .acciones {
   white-space: nowrap;
+  text-align: center;
 }
+
+.acciones .btn-icono {
+  color: #1f7ab8;
+  margin: 0 4px;
+}
+
+.acciones .btn-icono:hover {
+  color: #0b3c5d;
+}
+
+.acciones .btn-icono-eliminar:hover {
+  color: #d7263d;
+}
+
+.acciones mat-icon {
+  vertical-align: middle;
+}
+
+mat-paginator {
+  margin-top: 15px;
+  background: transparent !important;
+}
+
 
 .texto-rojo {
   color: #b3261e !important;

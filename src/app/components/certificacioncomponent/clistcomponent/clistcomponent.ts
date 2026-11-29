@@ -1,24 +1,47 @@
 
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatTableModule } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatIconModule } from '@angular/material/icon';
 import { CertificacionDTO } from '../../../models/CertificacionDTO';
 import { Certificacionservice } from '../../../services/certificacionservice';
 import { Loginservice } from '../../../services/loginservice';
 
+
 @Component({
   selector: 'app-clistcomponent',
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatTableModule],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterLink,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatTableModule,
+    MatPaginatorModule,
+    MatIconModule
+  ],
   templateUrl: './clistcomponent.html',
   styleUrl: './clistcomponent.css',
 })
+
+
 export class Clistcomponent implements OnInit {
-  dataSource: CertificacionDTO[] = [];
+  
+  dataSource = new MatTableDataSource<CertificacionDTO>([]);
+
+  @ViewChild(MatPaginator) set paginator(value: MatPaginator) {
+    if (value) {
+      this.dataSource.paginator = value;
+    }
+  }
+
   columnas = ['idCertificacion', 'idValidacion', 'codigoCertificado', 'fechaEmision', 'estadoCertificado', 'acciones'];
   idBuscado = new FormControl<number | null>(null, [Validators.min(1)]);
   cargando = false;
@@ -43,18 +66,20 @@ export class Clistcomponent implements OnInit {
     return this.loginservice.hasAnyRole(['ADMIN']);
   }
 
+  
   listar(): void {
     this.cargando = true;
     this.mensaje = '';
     this.detalle = null;
+
     this.certificacionservice.getCertificaciones().subscribe({
       next: datos => {
-        this.dataSource = datos;
+        this.dataSource.data = datos;
         this.cargando = false;
         this.cdr.detectChanges();
       },
       error: error => {
-        this.dataSource = [];
+        this.dataSource.data = [];
         this.mensaje = this.errorDeApi(error, 'No se pudieron cargar las certificaciones.');
         this.cargando = false;
         this.cdr.detectChanges();
@@ -62,6 +87,8 @@ export class Clistcomponent implements OnInit {
     });
   }
 
+
+  
   buscar(): void {
     if (this.idBuscado.value === null) {
       this.listar();
@@ -78,13 +105,13 @@ export class Clistcomponent implements OnInit {
 
     this.certificacionservice.listId(this.idBuscado.value).subscribe({
       next: dato => {
-        this.dataSource = [dato];
+        this.dataSource.data = [dato];
         this.detalle = dato;
         this.cargando = false;
         this.cdr.detectChanges();
       },
       error: error => {
-        this.dataSource = [];
+        this.dataSource.data = [];
         this.detalle = null;
         this.mensaje = this.errorDeApi(error, 'No se encontró la certificación.');
         this.cargando = false;
@@ -92,6 +119,7 @@ export class Clistcomponent implements OnInit {
       },
     });
   }
+
 
   verDetalle(dato: CertificacionDTO): void {
     this.detalle = dato;
@@ -103,7 +131,8 @@ export class Clistcomponent implements OnInit {
     this.certificacionservice.delete(dato.idCertificacion).subscribe({
       next: () => {
         this.mensaje = 'Certificación eliminada correctamente.';
-        this.dataSource = this.dataSource.filter(item => item.idCertificacion !== dato.idCertificacion);
+        this.dataSource.data = this.dataSource.data.filter(item => item.idCertificacion !== dato.idCertificacion);
+
 
         if (this.detalle?.idCertificacion === dato.idCertificacion) {
           this.detalle = null;
