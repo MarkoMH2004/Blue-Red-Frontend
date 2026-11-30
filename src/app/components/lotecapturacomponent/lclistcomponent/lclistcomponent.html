@@ -1,7 +1,13 @@
 <div class="container">
   <div class="encabezado">
     <div class="titulos">
-      <h2>Mis capturas</h2>
+      @if(esPescador){
+        <h2>Mis capturas</h2>
+      }
+      @if(esAdmin||esRestaurante){
+        <h2>Lotes de captura</h2>
+      }
+      
       <p class="descripcion">
         Revisa tus lotes registrados y el estado de su validación y certificación.
       </p>
