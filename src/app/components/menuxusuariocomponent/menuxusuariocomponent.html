@@ -40,6 +40,7 @@
         </mat-nav-list>
       </mat-expansion-panel>
 
+
       <mat-expansion-panel class="mat-elevation-z0">
         <mat-expansion-panel-header>
           <mat-panel-title>Especie</mat-panel-title>
@@ -102,15 +103,18 @@
         </mat-expansion-panel>
       }
 
+      
       <mat-expansion-panel class="mat-elevation-z0">
         <mat-expansion-panel-header>
           <mat-panel-title>Certificaciones</mat-panel-title>
         </mat-expansion-panel-header>
         <mat-nav-list>
           <a mat-list-item routerLink="/certificaciones/listar" routerLinkActive="active">Listar</a>
-          <a mat-list-item routerLink="/certificaciones/insertar" routerLinkActive="active"
-            >Registrar</a
-          >
+          @if (esAdmin) {
+            <a mat-list-item routerLink="/certificaciones/insertar" routerLinkActive="active">
+              Registrar
+            </a>
+          }
         </mat-nav-list>
       </mat-expansion-panel>
 

@@ -66,6 +66,10 @@ export class Clistcomponent implements OnInit {
     return this.loginservice.hasAnyRole(['ADMIN']);
   }
 
+  puedeEliminar(): boolean {
+    return this.loginservice.hasAnyRole(['ADMIN', 'PESCADOR']);
+  }
+
   
   listar(): void {
     this.cargando = true;

@@ -126,16 +126,21 @@
               <mat-icon>edit</mat-icon>
             </a>
 
-            <button
-              mat-icon-button
-              type="button"
-              class="btn-icono btn-icono-eliminar"
-              (click)="eliminar(c)"
-              aria-label="Eliminar certificación"
-              title="Eliminar certificación"
-            >
-              <mat-icon>delete</mat-icon>
-            </button>
+            @if (puedeEliminar()) {
+              <button
+                mat-icon-button
+                type="button"
+                class="btn-icono btn-icono-eliminar"
+                (click)="eliminar(c)"
+                aria-label="Eliminar certificación"
+                title="Eliminar certificación"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            }
+
+
+
           </td>
         </ng-container>
 
