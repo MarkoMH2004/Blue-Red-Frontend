@@ -6,6 +6,7 @@ import { EspecieDTO } from '../../../models/EspecieDTO';
 import { LoteCapturaDTO } from '../../../models/LoteCapturaDTO';
 import { Especieservice } from '../../../services/especieservice';
 import { Lotecapturaservice } from '../../../services/lotecapturaservice';
+import { Loginservice } from '../../../services/loginservice';
 
 @Component({
   selector: 'app-reportelcxespeciecomponent',
@@ -50,8 +51,13 @@ export class Reportelcxespeciecomponent implements OnInit {
   constructor(
     private eS: Especieservice,
     private lcS: Lotecapturaservice,
+    private lS: Loginservice,
     private cdr: ChangeDetectorRef
   ) {}
+
+  get esPescador(): boolean {
+    return this.lS.hasAnyRole(['PESCADOR']);
+  }
 
   ngOnInit(): void {
     this.contarLotesPorEspecie();
@@ -63,8 +69,13 @@ export class Reportelcxespeciecomponent implements OnInit {
       lotes: this.lcS.getLoteCaptura(),
     }).subscribe({
       next: ({ especies, lotes }: { especies: EspecieDTO[]; lotes: LoteCapturaDTO[] }) => {
+        const idUsuario = this.lS.getIdUsuario();
+        const lotesVisibles = this.esPescador
+          ? lotes.filter((l) => l.idUsuario === idUsuario)
+          : lotes;
+
         const conteoPorId = new Map<number, number>();
-        for (const lote of lotes) {
+        for (const lote of lotesVisibles) {
           const idEsp = Number(lote.idEspecie);
           conteoPorId.set(idEsp, (conteoPorId.get(idEsp) ?? 0) + 1);
         }
