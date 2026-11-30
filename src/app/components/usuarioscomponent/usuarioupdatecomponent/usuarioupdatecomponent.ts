@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -7,6 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { Subscription } from 'rxjs';
 import { UsuarioDTO } from '../../../models/UsuarioDTO';
 import { Usuarioservice } from '../../../services/usuarioservice';
 
@@ -25,15 +26,16 @@ import { Usuarioservice } from '../../../services/usuarioservice';
   templateUrl: './usuarioupdatecomponent.html',
   styleUrl: './usuarioupdatecomponent.css',
 })
-export class Usuarioupdatecomponent implements OnInit {
+export class Usuarioupdatecomponent implements OnInit, OnDestroy {
   formulario: FormGroup = new FormGroup({});
   id: number = 0;
   edicion: boolean = false;
   mensaje: string = '';
   esError: boolean = false;
 
+  private rolSub?: Subscription;
+
   readonly rolesDisponibles = [
-    { idRol: 1, label: 'ADMIN' },
     { idRol: 2, label: 'PESCADOR' },
     { idRol: 3, label: 'RESTAURANTE' },
     { idRol: 4, label: 'GUEST' },
@@ -46,6 +48,20 @@ export class Usuarioupdatecomponent implements OnInit {
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef
   ) {}
+
+  private get rolSeleccionado(): number {
+    return Number(this.formulario.get('idRol')?.value);
+  }
+
+  get mostrarLicencia(): boolean {
+    // Se oculta para RESTAURANTE (3) y GUEST (4)
+    return this.rolSeleccionado !== 3 && this.rolSeleccionado !== 4;
+  }
+
+  get mostrarRuc(): boolean {
+    // Se oculta para PESCADOR (2) y GUEST (4)
+    return this.rolSeleccionado !== 2 && this.rolSeleccionado !== 4;
+  }
 
   ngOnInit(): void {
     this.formulario = this.fb.group({
@@ -61,11 +77,53 @@ export class Usuarioupdatecomponent implements OnInit {
       contrasena: ['', Validators.required],
     });
 
+    this.rolSub = this.formulario.get('idRol')?.valueChanges.subscribe(() => {
+      this.aplicarReglasCamposPorRol();
+      this.cdr.detectChanges();
+    });
+
+    this.aplicarReglasCamposPorRol();
+
     this.route.params.subscribe((params: Params) => {
       this.id = Number(params['id']);
       this.edicion = params['id'] != null && !isNaN(this.id);
       this.init();
     });
+  }
+
+  ngOnDestroy(): void {
+    this.rolSub?.unsubscribe();
+  }
+
+  private aplicarReglasCamposPorRol(): void {
+    const rucCtrl = this.formulario.get('ruc');
+    const licenciaCtrl = this.formulario.get('numeroLicencia');
+
+    if (rucCtrl) {
+      if (!this.mostrarRuc) {
+        rucCtrl.clearValidators();
+        const valorActual = String(rucCtrl.value ?? '').trim();
+        if (!valorActual) {
+          rucCtrl.setValue('00000000000', { emitEvent: false });
+        }
+      } else {
+        rucCtrl.setValidators([Validators.required, Validators.pattern(/^\d{11}$/)]);
+      }
+      rucCtrl.updateValueAndValidity({ emitEvent: false });
+    }
+
+    if (licenciaCtrl) {
+      if (!this.mostrarLicencia) {
+        licenciaCtrl.clearValidators();
+        const valorActual = String(licenciaCtrl.value ?? '').trim();
+        if (!valorActual) {
+          licenciaCtrl.setValue('N/A', { emitEvent: false });
+        }
+      } else {
+        licenciaCtrl.setValidators([Validators.required]);
+      }
+      licenciaCtrl.updateValueAndValidity({ emitEvent: false });
+    }
   }
 
   init(): void {
@@ -84,6 +142,7 @@ export class Usuarioupdatecomponent implements OnInit {
             ruc: data.ruc ?? '',
             contrasena: '',
           });
+          this.aplicarReglasCamposPorRol();
           this.cdr.detectChanges();
         },
         error: (err: any) => {
@@ -97,23 +156,32 @@ export class Usuarioupdatecomponent implements OnInit {
   }
 
   actualizarUsuario(): void {
+    this.aplicarReglasCamposPorRol();
+
     if (this.formulario.invalid) {
       this.formulario.markAllAsTouched();
       return;
     }
 
     const v = this.formulario.value;
+    const rucLimpio = String(v.ruc ?? '').trim();
+    const licenciaLimpia = String(v.numeroLicencia ?? '').trim();
+
     const payload: UsuarioDTO = {
       idUsuario: Number(v.idUsuario),
-      nombre: v.nombre.trim(),
-      apellido: v.apellido.trim(),
-      correo: v.correo.trim(),
-      telefono: v.telefono.trim(),
-      dni: v.dni.trim(),
+      nombre: String(v.nombre ?? '').trim(),
+      apellido: String(v.apellido ?? '').trim(),
+      correo: String(v.correo ?? '').trim(),
+      telefono: String(v.telefono ?? '').trim(),
+      dni: String(v.dni ?? '').trim(),
       idRol: Number(v.idRol),
-      numeroLicencia: v.numeroLicencia.trim(),
-      ruc: v.ruc.trim(),
-      contrasena: v.contrasena.trim(),
+      numeroLicencia: !this.mostrarLicencia
+        ? licenciaLimpia || 'N/A'
+        : licenciaLimpia,
+      ruc: !this.mostrarRuc
+        ? rucLimpio || '00000000000'
+        : rucLimpio,
+      contrasena: String(v.contrasena ?? '').trim(),
     };
 
     this.uS.updateUsuario(payload).subscribe({

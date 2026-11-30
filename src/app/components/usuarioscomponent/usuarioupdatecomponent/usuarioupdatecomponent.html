@@ -66,32 +66,36 @@
         }
       </mat-form-field>
 
-      <mat-form-field appearance="outline" subscriptSizing="dynamic">
-        <mat-label>Número de licencia*</mat-label>
-        <input
-          matInput
-          formControlName="numeroLicencia"
-          placeholder="Ej. LIC-ARTE-2026-089"
-        />
-        @if (formulario.get('numeroLicencia')?.hasError('required')) {
-          <mat-error>El número de licencia es obligatorio</mat-error>
-        }
-      </mat-form-field>
+      @if (mostrarLicencia) {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Número de licencia*</mat-label>
+          <input
+            matInput
+            formControlName="numeroLicencia"
+            placeholder="Ej. LIC-ARTE-2026-089"
+          />
+          @if (formulario.get('numeroLicencia')?.hasError('required')) {
+            <mat-error>El número de licencia es obligatorio</mat-error>
+          }
+        </mat-form-field>
+      }
 
-      <mat-form-field appearance="outline" subscriptSizing="dynamic">
-        <mat-label>RUC*</mat-label>
-        <input
-          matInput
-          maxlength="11"
-          formControlName="ruc"
-          placeholder="11 dígitos"
-        />
-        @if (formulario.get('ruc')?.hasError('required')) {
-          <mat-error>El RUC es obligatorio</mat-error>
-        } @else if (formulario.get('ruc')?.hasError('pattern')) {
-          <mat-error>El RUC debe tener 11 dígitos</mat-error>
-        }
-      </mat-form-field>
+      @if (mostrarRuc) {
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>RUC*</mat-label>
+          <input
+            matInput
+            maxlength="11"
+            formControlName="ruc"
+            placeholder="11 dígitos"
+          />
+          @if (formulario.get('ruc')?.hasError('required')) {
+            <mat-error>El RUC es obligatorio</mat-error>
+          } @else if (formulario.get('ruc')?.hasError('pattern')) {
+            <mat-error>El RUC debe tener 11 dígitos</mat-error>
+          }
+        </mat-form-field>
+      }
 
       <mat-form-field appearance="outline" subscriptSizing="dynamic" class="campo-ancho">
         <mat-label>Contraseña*</mat-label>
